@@ -21,9 +21,13 @@ In `geofi`'s context each WFS to be wrapped requires at least the following thre
 
 3 on the other hand is defined in the actual wrapper function and needs to provided as an argument to `get_wfs_layer()`.
 
-### 2. Create mock test data
+### 2. Create tests
 
-### 3. Create tests
+While developing `geofi`, we strive to adhere to the best practices of [TDD](https://en.wikipedia.org/wiki/Test-driven_development) (Test Driven Development) meaning that for each new functionality we write tests first followed by code that passes the tests. Ideally, severe enough bugs should be turned into test cases as well. The fact that `geofi` is an API package (i.e. it's main function is to fetch data over network) implies few things for test writing.   
+
+#### A. Create mock test data
+
+#### B. Create actual tests
 
 ### 4. Implement the wrapper function
 

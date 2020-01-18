@@ -37,7 +37,7 @@ In simpler terms, we use `httptest` to record both *requests to* and *responses 
 
 #### A. Create mock test data
 
-The first thing you need to know is what you want to get out of the API (see [1. Add WFS specifications](https://github.com/rOpenGov/geofi/wiki/Creating-a-new-wrapper-function-for-a-WFS#1-add-wfs-specifications) above.
+The first thing you need to know is what you want to get out of the API (see [1. Add WFS specifications](https://github.com/rOpenGov/geofi/wiki/Creating-a-new-wrapper-function-for-a-WFS#1-add-wfs-specifications) above. Once you have a working URL pointing to the data you want to retrieve, 
 
 Once you created the mock test data (fixtures), remember to commit them into git. Otherwise the tests will fail on other machines that do not have the data.
 

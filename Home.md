@@ -2,4 +2,4 @@ Welcome to the geofi wiki! This wiki contains mostly documentation related to pa
 
 ## Topics
 
-1. [Creating a new wrapper function for a WFS](01-creating-wrapper)
+1. [Creating a new wrapper function for a WFS](Creating-a-new-wrapper-function-for-a-WFS)

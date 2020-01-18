@@ -29,7 +29,11 @@ The fact that `geofi` is an API package (i.e. it's main function is to fetch dat
 
 First, we do not want to test the structure of data as such, but accept data as it is returned from the source. A notable exception here is that we *might* want to let the user know (through warnings) if no data at all is returned either because of user's query parameters or a (temporary) glitch on the server side. We do, however, want to test that the data is returned (by our own code) in expected data structures. For example, if we're developing a wrapper for a WFS that provides the spatial location of toilets in Helsinki, we do not test what (but we might test that some) data is returned and that it is properly transformed into a `sf` object. 
 
-Second, we do not actually test against any live APIs (e.g. WFSs). APIs can be temporarily down, network conditions are volatile or could be blocked completely (e.g. by an organization's firewall), and in such conditions tests would often fail. More over and as mentioned above, we are not interested in testing the structure and availability of the data, but rather what our code is doing within the confines of our package.  
+Second, we do not actually test against any live APIs (e.g. WFSs). APIs can be temporarily down, network conditions are volatile or could be blocked completely (e.g. by an organization's firewall), and in such conditions tests would often fail. More over and as mentioned above, we are not interested in testing the structure and availability of the data, but rather what our code is doing within the confines of our package. Instead of testing against a live API, we use [mock](https://stackoverflow.com/questions/2665812/what-is-mocking) data in tests using [httptest](https://enpiar.com/r/httptest/) package which
+
+> provides multiple contexts that mock the network connection and tools for recording real requests for future offline use as fixtures 
+
+In simpler terms, we use `httptest` to record both *requests to* and *responses from* an API (e.g. a WFS) and store them for later (offline) use. 
 
 #### A. Create mock test data
 

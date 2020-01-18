@@ -23,7 +23,9 @@ In `geofi`'s context each WFS to be wrapped requires at least the following thre
 
 ### 2. Create tests
 
-While developing `geofi`, we strive to adhere to the best practices of [TDD](https://en.wikipedia.org/wiki/Test-driven_development) (Test Driven Development) meaning that for each new functionality we write tests first followed by code that passes the tests. Ideally, severe enough bugs should be turned into test cases as well. The fact that `geofi` is an API package (i.e. it's main function is to fetch data over network) implies few things for test writing.   
+While developing `geofi`, we strive to adhere to the best practices of [TDD](https://en.wikipedia.org/wiki/Test-driven_development) (Test Driven Development) meaning that for each new functionality we write tests first followed by code that passes the tests. Ideally, severe enough bugs should be turned into test cases as well. 
+
+The fact that `geofi` is an API package (i.e. it's main function is to fetch data over network) implies few things for test writing. First, we do not want to test the structure of data as such, but accept data as it is returned from the source. A notable exception here is that we *might* want to let the user know (through warnings) if no data at all is returned either because of user's query parameters or a (temporary) glitch at the server side. We do, however, want to test that the data is returned (by our own code) in expected data structures. For example, if we're developing a wrapper for a WFS that provides the spatial location of toilets in Helsinki, we do not test what (but we might test that some) data is returned and that it is properly transformed into a `sf` object.   
 
 #### A. Create mock test data
 
